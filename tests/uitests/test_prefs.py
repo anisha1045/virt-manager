@@ -54,6 +54,17 @@ def testPrefsAll(app):
     tab.combo_select("Graphical console scaling", "Never")
     tab.find("Console autoconnect", "check box").click()
 
+    # Pick a custom console background color via the color chooser
+    tab.find("Console background color", "push button").click()
+    colorwin = app.find_window("Select console background color")
+    colorwin.find("Custom", "push button").click()
+    entry = colorwin.find(None, "text")
+    entry.set_text("#ff00ff")
+    entry.click()
+    app.rawinput.pressKey("Enter")
+    colorwin.find("Select", "push button").click()
+    lib.utils.check(lambda: not colorwin.showing)
+
     tab.find("Change...", "push button").click()
     keyframe = app.find_window("Configure grab")
 
